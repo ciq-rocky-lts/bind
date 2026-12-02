@@ -56,7 +56,7 @@ Summary:  The Berkeley Internet Name Domain (BIND) DNS (Domain Name System) serv
 Name:     bind
 License:  MPLv2.0
 Version:  9.16.23
-Release:        24.2%{?dist}.4
+Release:        24.3%{?dist}.4
 Epoch:    32
 Url:      https://www.isc.org/downloads/bind/
 #
@@ -204,6 +204,26 @@ Patch1011: bind-9.16.23-CVE-2026-1519.patch
 Patch1012: bind-9.16-CVE-2026-11622.patch
 # CVE-2026-13204 — upstream backport
 Patch1013: bind-9.16-CVE-2026-13204.patch
+# CVE-2026-19667 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/3dc739f04a848bd31a000efdda93bb3996f2312f/SOURCES/bind-9.16-CVE-2026-19667-test.patch
+Patch1014: bind-9.16.23-CVE-2026-19667_p1.patch
+# CVE-2026-19667 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/3dc739f04a848bd31a000efdda93bb3996f2312f/SOURCES/bind-9.16-CVE-2026-19667.patch
+Patch1015: bind-9.16.23-CVE-2026-19667_p2.patch
+# CVE-2026-94300, CVE-2026-97313 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/e2a653aebe21e9a1aa2f228fb98825b5278ed5d9/SOURCES/bind-9.16-CVE-2026-94300.patch
+Patch1016: bind-9.16.23-CVE-2026-94300.patch
+# CVE-2026-97313, CVE-2026-94300 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/3dc739f04a848bd31a000efdda93bb3996f2312f/SOURCES/bind-9.16-CVE-2026-97313.patch
+Patch1017: bind-9.16.23-CVE-2026-97313.patch
+# CVE-2026-19630, CVE-2026-94300, CVE-2026-97313 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/imports/r9/bind-9.16.23-40.el9_8.13/SOURCES/bind-9.16-CVE-2026-19630.patch
+Patch1018: bind-9.16.23-CVE-2026-19630.patch
+# CVE-2026-96888 — upstream backport
+Patch1019: bind-CVE-2026-96888-adapted.patch
+# CVE-2026-80274
+Patch1020: bind-9.16-CVE-2026-80274-test.patch
+# CVE-2026-80274
+Patch1021: bind-9.16-CVE-2026-80274.patch
+# CVE-2026-19666
+Patch1022: bind-9.16.23-CVE-2026-19666_p1.patch
+# CVE-2026-19666
+Patch1023: bind-9.16.23-CVE-2026-19666_p2.patch
 
 %{?systemd_ordering}
 Requires:       coreutils
@@ -1248,6 +1268,15 @@ fi;
 %endif
 
 %changelog
+* Thu Nov 19 2026 pmp <packager@ciq.com> - 32:9.16.23-24.3.4
+- Fix CVE-2026-19667
+- Fix CVE-2026-94300
+- Fix CVE-2026-97313
+- Fix CVE-2026-19630
+- Fix CVE-2026-96888
+- Fix CVE-2026-80274
+- Fix CVE-2026-19666
+
 * Fri Sep 11 2026 Jason Rodriguez <jrodriguez@ciq.com> - 32:9.16.23-24.2.4
 - Fix CVE-2026-11331
 - Fix CVE-2026-11721
