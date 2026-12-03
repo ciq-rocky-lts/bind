@@ -56,7 +56,7 @@ Summary:  The Berkeley Internet Name Domain (BIND) DNS (Domain Name System) serv
 Name:     bind
 License:  MPLv2.0
 Version:  9.16.23
-Release:        31.2%{?dist}.3
+Release:        31.3%{?dist}.3
 Epoch:    32
 Url:      https://www.isc.org/downloads/bind/
 #
@@ -214,6 +214,20 @@ Patch233: bind-9.16.23-CVE-2026-11622.patch
 Patch234: bind-9.16.23-CVE-2026-13321.patch
 # CVE-2026-13204 — upstream backport
 Patch235: bind-9.16.23-CVE-2026-13204.patch
+# CVE-2026-19667 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/3dc739f04a848bd31a000efdda93bb3996f2312f/SOURCES/bind-9.16-CVE-2026-19667-test.patch
+Patch236: bind-9.16.23-CVE-2026-19667_p1.patch
+# CVE-2026-19667 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/3dc739f04a848bd31a000efdda93bb3996f2312f/SOURCES/bind-9.16-CVE-2026-19667.patch
+Patch237: bind-9.16.23-CVE-2026-19667_p2.patch
+# CVE-2026-19630 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/e2a653aebe21e9a1aa2f228fb98825b5278ed5d9/SOURCES/bind-9.16-CVE-2026-19630.patch
+Patch238: bind-9.16.23-CVE-2026-19630.patch
+# CVE-2026-94300 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/e2a653aebe21e9a1aa2f228fb98825b5278ed5d9/SOURCES/bind-9.16-CVE-2026-94300.patch
+Patch239: bind-9.16.23-CVE-2026-94300.patch
+# CVE-2026-96888 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/e2a653aebe21e9a1aa2f228fb98825b5278ed5d9/SOURCES/bind-9.16-CVE-2026-96888.patch
+Patch240: bind-9.16.23-CVE-2026-96888.patch
+# CVE-2026-97313 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/src-rhel/rpms/bind/-/raw/c9/SOURCES/bind-9.16-CVE-2026-97313.patch
+Patch241: bind-9.16.23-CVE-2026-97313.patch
+# CVE-2026-1519 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/3dc739f04a848bd31a000efdda93bb3996f2312f/SOURCES/bind-9.16-CVE-2026-1519.patch
+Patch242: bind-9.16.23-CVE-2026-1519.patch
 
 %{?systemd_ordering}
 Requires:       coreutils
@@ -1258,6 +1272,14 @@ fi;
 %endif
 
 %changelog
+* Thu Nov 19 2026 pmp <packager@ciq.com> - 32:9.16.23-31.3.3
+- Fix CVE-2026-19667
+- Fix CVE-2026-19630
+- Fix CVE-2026-94300
+- Fix CVE-2026-96888
+- Fix CVE-2026-97313
+- Fix CVE-2026-1519
+
 * Fri Sep 11 2026 Jason Rodriguez <jrodriguez@ciq.com> - 32:9.16.23-31.2.3
 - Fix CVE-2026-11721
 - Fix CVE-2026-11331
