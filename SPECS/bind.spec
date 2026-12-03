@@ -68,7 +68,7 @@ Summary:  The Berkeley Internet Name Domain (BIND) DNS (Domain Name System) serv
 Name:     bind
 License:  MPLv2.0
 Version:  9.11.36
-Release:        16%{?PATCHVER:.%{PATCHVER}}%{?PREVER:.%{PREVER}}.1%{?dist}.2
+Release:        16%{?PATCHVER:.%{PATCHVER}}%{?PREVER:.%{PREVER}}.3%{?dist}.2
 Epoch:    32
 Url:      https://www.isc.org/downloads/bind/
 #
@@ -215,6 +215,30 @@ Patch211: bind-9.11.36-cve-2026-5950.patch
 Patch212: bind-9.11.36-cve-2026-3039.patch
 # CVE-2025-8677 — upstream backport
 Patch213: bind-9.11.36-cve-2025-8677.patch
+# CVE-2026-13204 — upstream backport
+Patch214: bind-9.11.36-CVE-2026-13204.patch
+# CVE-2026-1519 — upstream backport (https://git.rockylinux.org/staging/rpms/bind/-/raw/r8/SOURCES/bind-9.11-CVE-2026-1519.patch)
+Patch215: bind-9.11.36-CVE-2026-1519.patch
+# CVE-2026-11622 — upstream backport
+Patch216: bind-9.11.36-CVE-2026-11622.patch
+# CVE-2026-13321 — upstream backport
+Patch217: bind-9.11.36-CVE-2026-13321.patch
+# CVE-2026-11721 — upstream backport
+Patch218: bind-9.11.36-CVE-2026-11721.patch
+# CVE-2026-94300 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/4ab442b867b481ec584acb01d414351d1449bd86/SOURCES/bind-9.11-CVE-2026-94300.patch
+Patch219: bind-9.11.36-CVE-2026-94300.patch
+# CVE-2026-19666 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/4ab442b867b481ec584acb01d414351d1449bd86/SOURCES/bind-9.11-CVE-2026-19666-test.patch
+Patch220: bind-9.11.36-CVE-2026-19666_p1.patch
+# CVE-2026-19666 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/4ab442b867b481ec584acb01d414351d1449bd86/SOURCES/bind-9.11-CVE-2026-19666.patch
+Patch221: bind-9.11.36-CVE-2026-19666_p2.patch
+# CVE-2026-80274 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/4ab442b867b481ec584acb01d414351d1449bd86/SOURCES/bind-9.11-CVE-2026-80274.patch
+Patch222: bind-9.11.36-CVE-2026-80274_p1.patch
+# CVE-2026-80274 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/4ab442b867b481ec584acb01d414351d1449bd86/SOURCES/bind-9.11-CVE-2026-80274-test.patch
+Patch223: bind-9.11.36-CVE-2026-80274_p2.patch
+# CVE-2026-19667 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/4ab442b867b481ec584acb01d414351d1449bd86/SOURCES/bind-9.11-CVE-2026-19667.patch
+Patch224: bind-9.11.36-CVE-2026-19667.patch
+# CVE-2026-19630 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/4ab442b867b481ec584acb01d414351d1449bd86/SOURCES/bind-9.11-CVE-2026-19630.patch
+Patch225: bind-9.11.36-CVE-2026-19630.patch
 
 Requires(post):   systemd
 Requires(preun):  systemd
@@ -690,6 +714,18 @@ cp -fp contrib/sdb/sqlite/zone2sqlite.c bin/sdb_tools
 %patch211 -p1 -b .cve-2026-5950
 %patch212 -p1 -b .cve-2026-3039
 %patch213 -p1 -b .cve-2025-8677
+%patch214 -p1 -b .CVE-2026-13204
+%patch215 -p1 -b .CVE-2026-1519
+%patch216 -p1 -b .CVE-2026-11622
+%patch217 -p1 -b .CVE-2026-13321
+%patch218 -p1 -b .CVE-2026-11721
+%patch219 -p1 -b .CVE-2026-94300
+%patch220 -p1 -b .CVE-2026-19666
+%patch221 -p1 -b .CVE-2026-19666
+%patch222 -p1 -b .CVE-2026-80274
+%patch223 -p1 -b .CVE-2026-80274
+%patch224 -p1 -b .CVE-2026-19667
+%patch225 -p1 -b .CVE-2026-19630
 
 # Sparc and s390 arches need to use -fPIE
 %ifarch sparcv9 sparc64 s390 s390x
@@ -1687,6 +1723,20 @@ rm -rf ${RPM_BUILD_ROOT}
 %endif
 
 %changelog
+* Tue Nov 24 2026 pmp <packager@ciq.com> - 32:9.11.36-16.3.2
+- Fix CVE-2026-94300
+- Fix CVE-2026-19666
+- Fix CVE-2026-80274
+- Fix CVE-2026-19667
+- Fix CVE-2026-19630
+
+* Sat Sep 12 2026 Jason Rodriguez <jrodriguez@ciq.com> - 32:9.11.36-16.2.2
+- Fix CVE-2026-13204
+- Fix CVE-2026-1519
+- Fix CVE-2026-11622
+- Fix CVE-2026-13321
+- Fix CVE-2026-11721
+
 * Thu May 21 2026 Jason Rodriguez <jrodriguez@ciq.com> - 9.11.36-16.1
 - Fix CVE-2026-5946
 - Fix CVE-2026-3592
