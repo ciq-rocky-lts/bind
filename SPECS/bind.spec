@@ -56,7 +56,7 @@ Summary:  The Berkeley Internet Name Domain (BIND) DNS (Domain Name System) serv
 Name:     bind
 License:  MPLv2.0
 Version:  9.16.23
-Release:        31.3%{?dist}.3
+Release:        31.3%{?dist}.4
 Epoch:    32
 Url:      https://www.isc.org/downloads/bind/
 #
@@ -228,6 +228,14 @@ Patch240: bind-9.16.23-CVE-2026-96888.patch
 Patch241: bind-9.16.23-CVE-2026-97313.patch
 # CVE-2026-1519 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/3dc739f04a848bd31a000efdda93bb3996f2312f/SOURCES/bind-9.16-CVE-2026-1519.patch
 Patch242: bind-9.16.23-CVE-2026-1519.patch
+# CVE-2026-80274 - adapted from Rocky Linux (merged lts92-9 !33): test-fixture part
+Patch243: bind-9.16.23-CVE-2026-80274_p1.patch
+# CVE-2026-80274 - adapted from Rocky Linux (merged lts92-9 !33): code fix
+Patch244: bind-9.16.23-CVE-2026-80274_p2.patch
+# CVE-2026-19666 - adapted from Rocky Linux (merged lts92-9 !33): code fix
+Patch245: bind-9.16.23-CVE-2026-19666_p1.patch
+# CVE-2026-19666 - adapted from Rocky Linux (merged lts92-9 !33): test-fixture part
+Patch246: bind-9.16.23-CVE-2026-19666_p2.patch
 
 %{?systemd_ordering}
 Requires:       coreutils
@@ -1272,6 +1280,10 @@ fi;
 %endif
 
 %changelog
+* Thu Dec 03 2026 pmp <packager@ciq.com> - 32:9.16.23-31.3.4
+- Fix CVE-2026-80274
+- Fix CVE-2026-19666
+
 * Thu Nov 19 2026 pmp <packager@ciq.com> - 32:9.16.23-31.3.3
 - Fix CVE-2026-19667
 - Fix CVE-2026-19630
