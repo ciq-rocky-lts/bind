@@ -68,7 +68,7 @@ Summary:  The Berkeley Internet Name Domain (BIND) DNS (Domain Name System) serv
 Name:     bind
 License:  MPLv2.0
 Version:  9.11.36
-Release:        16%{?PATCHVER:.%{PATCHVER}}%{?PREVER:.%{PREVER}}.3%{?dist}.2
+Release:  18.1%{?PATCHVER:.%{PATCHVER}}%{?PREVER:.%{PREVER}}%{?dist}
 Epoch:    32
 Url:      https://www.isc.org/downloads/bind/
 #
@@ -197,6 +197,57 @@ Patch205: bind-9.11-CVE-2024-1975.patch
 Patch206: bind-9.11-CVE-2024-1737.patch
 # RH downstream, allow changing by environment
 Patch208: bind-9.11-CVE-2024-1737-runtime-env.patch
+# https://gitlab.isc.org/isc-projects/bind9/-/commit/c6e6a7af8ac6b575dd3657b0f5cf4248d734c2b0
+Patch209: bind-9.18-CVE-2024-11187-pre-test.patch
+Patch210: bind-9.18-CVE-2024-11187.patch
+# RH downstream, adds limits configurable from file
+Patch211: bind-9.11-d-max-records-per-type.patch
+Patch212: bind-9.11-d-max-types-per-name.patch
+Patch213: bind-9.11-d-max-records-checkconf.patch
+Patch214: bind-9.11-CVE-2025-40778.patch
+# https://gitlab.isc.org/isc-projects/bind9/commit/e5357c1623da3842227d2c76468b76bc983584d6
+Patch215: bind-9.11-CVE-2026-1519.patch
+# https://gitlab.isc.org/isc-projects/bind9/commit/94a96c69193587b2c6df30055fbb0c1d00622a7d
+Patch216: bind-9.11-CVE-2026-3039.patch
+# https://gitlab.isc.org/isc-projects/bind9/commit/bba70f08b1818f697e8292b79270a464279adc23
+# https://gitlab.isc.org/isc-projects/bind9/commit/befe1903d0aebfd69cb362c429afc1f9c1c89610
+Patch217: bind-9.11-CVE-2026-5946.patch
+# https://github.com/isc-projects/bind9/commit/0b72e907d10760c2a8b01fc1f5a1c1f0d1a4bfe0
+Patch218: bind-9.11-CVE-2026-11622.patch
+# https://github.com/isc-projects/bind9/commit/06778424f0f58375f0f3d6632813558c59d705c6
+# https://github.com/isc-projects/bind9/commit/e5b16cfd1c0b7d7760108e1ca9e1fd9db30d9e6a
+Patch219: bind-9.11-CVE-2026-11721.patch
+# https://github.com/isc-projects/bind9/commit/058023c66f11d78590d4aa8c4f98946c4c965e21
+# https://github.com/isc-projects/bind9/commit/f751e19a30d107f04c2f644aff9f8dab8fed03ab
+Patch220: bind-9.11-CVE-2026-13321.patch
+# https://github.com/isc-projects/bind9/commit/204fde85953d78475334694a7b9507dca47e73ba
+Patch221: bind-9.11-CVE-2026-13204.patch
+# https://github.com/isc-projects/bind9/commit/6965fa47edd3b45538db2b16488dbb6b4ad8066a
+Patch223: bind-9.11-CVE-2026-10723.patch
+# https://gitlab.isc.org/isc-projects/bind9/-/commit/c63f11976ffe6e0285e0a9a3524a53420786d50e
+Patch224: bind-9.11-CVE-2026-11721-test.patch
+# https://gitlab.isc.org/isc-projects/bind9/commit/3d9d08bc389b57dc0209fa4e1013bfddf22026dc
+Patch225: bind-9.11-CVE-2026-19666.patch
+Patch226: bind-9.11-CVE-2026-19666-test.patch
+# https://gitlab.isc.org/isc-projects/bind9/commit/31db8808cadead4568fae82ea4bb0a478636ae12
+Patch227: bind-9.11-CVE-2026-80274.patch
+Patch228: bind-9.11-CVE-2026-80274-test.patch
+# https://gitlab.isc.org/isc-projects/bind9/commit/2b4ed52ef013900fe658932ed64ac82392ba2e3c
+Patch229: bind-9.11-CVE-2026-19667.patch
+# https://gitlab.isc.org/isc-projects/bind9/commit/5c23ec44bd38ba124c621b7440f336490fd1a9a6
+Patch230: bind-9.11-check-ancient-flag.patch
+# https://gitlab.isc.org/isc-projects/bind9/-/commit/ba62561ab107181727decb19933680ba6b900fa9
+Patch231: bind-9.11-CVE-2026-19662.patch
+Patch232: bind-9.11-CVE-2026-19662-test.patch
+# https://github.com/isc-projects/bind9/commit/e6a38e901d7a866762cdbaf501d82694bdc5ad62
+Patch233: bind-9.11-CVE-2026-19630.patch
+# https://github.com/isc-projects/bind9/commit/4a49103b500d47afbd11f045e753105b135c844a
+Patch234: bind-9.11-CVE-2026-94300.patch
+
+# CIQ patches
+# CVE-2026-3592: CIQ backport (Red Hat has deferred this CVE for RHEL 8)
+Patch1001: bind-9.11.36-cve-2026-3592.patch
+
 
 # SDB patches
 Patch11: bind-9.3.2b2-sdbsrc.patch
@@ -205,40 +256,6 @@ Patch12: bind-9.10-sdb.patch
 # needs inpection
 Patch17: bind-9.3.2b1-fix_sdb_ldap.patch
 Patch18: bind-9.11-zone2ldap.patch
-# CVE-2026-5946 — upstream backport
-Patch209: bind-9.11.36-cve-2026-5946.patch
-# CVE-2026-3592 — upstream backport
-Patch210: bind-9.11.36-cve-2026-3592.patch
-# CVE-2026-5950 — upstream backport
-Patch211: bind-9.11.36-cve-2026-5950.patch
-# CVE-2026-3039 — upstream backport
-Patch212: bind-9.11.36-cve-2026-3039.patch
-# CVE-2025-8677 — upstream backport
-Patch213: bind-9.11.36-cve-2025-8677.patch
-# CVE-2026-13204 — upstream backport
-Patch214: bind-9.11.36-CVE-2026-13204.patch
-# CVE-2026-1519 — upstream backport (https://git.rockylinux.org/staging/rpms/bind/-/raw/r8/SOURCES/bind-9.11-CVE-2026-1519.patch)
-Patch215: bind-9.11.36-CVE-2026-1519.patch
-# CVE-2026-11622 — upstream backport
-Patch216: bind-9.11.36-CVE-2026-11622.patch
-# CVE-2026-13321 — upstream backport
-Patch217: bind-9.11.36-CVE-2026-13321.patch
-# CVE-2026-11721 — upstream backport
-Patch218: bind-9.11.36-CVE-2026-11721.patch
-# CVE-2026-94300 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/4ab442b867b481ec584acb01d414351d1449bd86/SOURCES/bind-9.11-CVE-2026-94300.patch
-Patch219: bind-9.11.36-CVE-2026-94300.patch
-# CVE-2026-19666 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/4ab442b867b481ec584acb01d414351d1449bd86/SOURCES/bind-9.11-CVE-2026-19666-test.patch
-Patch220: bind-9.11.36-CVE-2026-19666_p1.patch
-# CVE-2026-19666 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/4ab442b867b481ec584acb01d414351d1449bd86/SOURCES/bind-9.11-CVE-2026-19666.patch
-Patch221: bind-9.11.36-CVE-2026-19666_p2.patch
-# CVE-2026-80274 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/4ab442b867b481ec584acb01d414351d1449bd86/SOURCES/bind-9.11-CVE-2026-80274.patch
-Patch222: bind-9.11.36-CVE-2026-80274_p1.patch
-# CVE-2026-80274 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/4ab442b867b481ec584acb01d414351d1449bd86/SOURCES/bind-9.11-CVE-2026-80274-test.patch
-Patch223: bind-9.11.36-CVE-2026-80274_p2.patch
-# CVE-2026-19667 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/4ab442b867b481ec584acb01d414351d1449bd86/SOURCES/bind-9.11-CVE-2026-19667.patch
-Patch224: bind-9.11.36-CVE-2026-19667.patch
-# CVE-2026-19630 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/bind/-/raw/4ab442b867b481ec584acb01d414351d1449bd86/SOURCES/bind-9.11-CVE-2026-19630.patch
-Patch225: bind-9.11.36-CVE-2026-19630.patch
 
 Requires(post):   systemd
 Requires(preun):  systemd
@@ -602,58 +619,87 @@ are used for building ISC DHCP.
 %setup -q -n %{name}-%{BINDVERSION}
 
 # Common patches
-%patch10 -p1 -b .PIE
-%patch16 -p1 -b .redhat_doc
+%patch -P 10 -p1 -b .PIE
+%patch -P 16 -p1 -b .redhat_doc
 %ifnarch alpha ia64
-%patch72 -p1 -b .64bit
+%patch -P 72 -p1 -b .64bit
 %endif
-%patch102 -p1 -b .rh452060
-%patch106 -p1 -b .rh490837
-%patch109 -p1 -b .rh478718
-%patch112 -p1 -b .rh645544
-%patch130 -p1 -b .libdb
-%patch131 -p1 -b .multlib-conflict
-%patch140 -p1 -b .rh1410433
-%patch145 -p1 -b .rh1205168
-%patch153 -p1 -b .export_suffix
-%patch154 -p1 -b .oot-man
-%patch155 -p1 -b .pk11-internal
-%patch156 -p1 -b .fips-code
-%patch157 -p1 -b .fips-tests
-%patch159 -p1 -b .host-idn-disable
-%patch164 -p1 -b .fips-includes
-%patch165 -p1 -b .rt31459
-%patch166 -p1 -b .rt46047
-%patch167 -p1 -b .rh1668682
-%patch168 -p1 -b .random_test-disable
-%patch174 -p1 -b .rh1737407
-%patch175 -p1 -b .json-c
-%patch177 -p1 -b .serve-stale
-%patch178 -p1 -b .time-monotonic
-%patch183 -p1 -b .rh1980757
-%patch184 -p1 -b .rh2030239
-%patch185 -p1 -b .CVE-2021-25220
-%patch186 -p1 -b .CVE-2021-25220-test
-%patch188 -p1 -b .CVE-2022-38177
-%patch189 -p1 -b .CVE-2022-38178
-%patch190 -p1 -b .rh2101712
-%patch191 -p1 -b .CVE-2022-2795
-%patch192 -p1 -b .rh2133889
-%patch193 -p1 -b .CVE-2022-3094
-%patch194 -p1 -b .CVE-2022-3094
-%patch195 -p1 -b .CVE-2022-3094
-%patch196 -p1 -b .CVE-2022-3094-test
-%patch197 -p1 -b .CVE-2023-2828
-%patch198 -p1 -b .CVE-2023-3341
-%patch199 -p1 -b .RHEL-11785
-%patch200 -p1 -b .b.root-servers.net
-%patch201 -p1 -b .CVE-2023-4408
-%patch202 -p1 -b .CVE-2023-50387+50868
-%patch203 -p1 -b .CVE-2023-2828-fixup
-%patch204 -p1 -b .CVE-2023-50387-fixup
-%patch205 -p1 -b .CVE-2024-1975
-%patch206 -p1 -b .CVE-2024-1737
-%patch208 -p1 -b .CVE-2024-1737-env
+%patch -P 102 -p1 -b .rh452060
+%patch -P 106 -p1 -b .rh490837
+%patch -P 109 -p1 -b .rh478718
+%patch -P 112 -p1 -b .rh645544
+%patch -P 130 -p1 -b .libdb
+%patch -P 131 -p1 -b .multlib-conflict
+%patch -P 140 -p1 -b .rh1410433
+%patch -P 145 -p1 -b .rh1205168
+%patch -P 153 -p1 -b .export_suffix
+%patch -P 154 -p1 -b .oot-man
+%patch -P 155 -p1 -b .pk11-internal
+%patch -P 156 -p1 -b .fips-code
+%patch -P 157 -p1 -b .fips-tests
+%patch -P 159 -p1 -b .host-idn-disable
+%patch -P 164 -p1 -b .fips-includes
+%patch -P 165 -p1 -b .rt31459
+%patch -P 166 -p1 -b .rt46047
+%patch -P 167 -p1 -b .rh1668682
+%patch -P 168 -p1 -b .random_test-disable
+%patch -P 174 -p1 -b .rh1737407
+%patch -P 175 -p1 -b .json-c
+%patch -P 177 -p1 -b .serve-stale
+%patch -P 178 -p1 -b .time-monotonic
+%patch -P 183 -p1 -b .rh1980757
+%patch -P 184 -p1 -b .rh2030239
+%patch -P 185 -p1 -b .CVE-2021-25220
+%patch -P 186 -p1 -b .CVE-2021-25220-test
+%patch -P 188 -p1 -b .CVE-2022-38177
+%patch -P 189 -p1 -b .CVE-2022-38178
+%patch -P 190 -p1 -b .rh2101712
+%patch -P 191 -p1 -b .CVE-2022-2795
+%patch -P 192 -p1 -b .rh2133889
+%patch -P 193 -p1 -b .CVE-2022-3094
+%patch -P 194 -p1 -b .CVE-2022-3094
+%patch -P 195 -p1 -b .CVE-2022-3094
+%patch -P 196 -p1 -b .CVE-2022-3094-test
+%patch -P 197 -p1 -b .CVE-2023-2828
+%patch -P 198 -p1 -b .CVE-2023-3341
+%patch -P 199 -p1 -b .RHEL-11785
+%patch -P 200 -p1 -b .b.root-servers.net
+%patch -P 201 -p1 -b .CVE-2023-4408
+%patch -P 202 -p1 -b .CVE-2023-50387+50868
+%patch -P 203 -p1 -b .CVE-2023-2828-fixup
+%patch -P 204 -p1 -b .CVE-2023-50387-fixup
+%patch -P 205 -p1 -b .CVE-2024-1975
+%patch -P 206 -p1 -b .CVE-2024-1737
+%patch -P 208 -p1 -b .CVE-2024-1737-env
+%patch -P 209 -p1 -b .CVE-2024-11187-pre-test
+%patch -P 210 -p1 -b .CVE-2024-11187
+%patch -P 211 -p1 -b .records-per-type
+%patch -P 212 -p1 -b .types-per-name
+%patch -P 213 -p1 -b .records-checkconf
+%patch -P 214 -p1 -b .CVE-2025-40778
+%patch -P 215 -p1 -b .CVE-2026-1519
+%patch -P 216 -p1 -b .CVE-2026-3039
+%patch -P 217 -p1 -b .CVE-2026-5946
+%patch -P 218 -p1 -b .CVE-2026-11622
+%patch -P 219 -p1 -b .CVE-2026-11721
+%patch -P 220 -p1 -b .CVE-2026-13321
+%patch -P 221 -p1 -b .CVE-2026-13204
+%patch -P 223 -p1 -b .CVE-2026-10723
+%patch -P 224 -p1 -b .CVE-2026-11721-test
+%patch -P 225 -p1 -b .CVE-2026-19666
+%patch -P 226 -p1 -b .CVE-2026-19666-test
+%patch -P 227 -p1 -b .CVE-2026-80274
+%patch -P 228 -p1 -b .CVE-2026-80274
+%patch -P 229 -p1 -b .CVE-2026-19667
+%patch -P 230 -p1 -b .ancient-flag-checks
+%patch -P 231 -p1 -b .CVE-2026-19662
+%patch -P 232 -p1 -b .CVE-2026-19662-test
+%patch -P 233 -p1 -b .CVE-2026-19630
+%patch -P 234 -p1 -b .CVE-2026-94300
+
+# CIQ patches: these must stay before the pkcs11 and sdb copies below,
+# so that bind-pkcs11* and bind-sdb get them too.
+%patch -P 1001 -p1 -b .cve-2026-3592
 
 mkdir lib/dns/tests/testdata/dstrandom
 cp -a %{SOURCE50} lib/dns/tests/testdata/dstrandom/random.data
@@ -669,20 +715,20 @@ find bin lib/lwres/man -name '*.docbook' -exec \
       -i '{}' ';'
 
 %if %{with PKCS11}
-%patch150 -p1 -b .engine-pkcs11
+%patch -P 150 -p1 -b .engine-pkcs11
 cp -r bin/named{,-pkcs11}
 cp -r bin/dnssec{,-pkcs11}
 cp -r lib/isc{,-pkcs11}
 cp -r lib/dns{,-pkcs11}
-%patch136 -p1 -b .dist_pkcs11
-%patch149 -p1 -b .kyua-pkcs11
+%patch -P 136 -p1 -b .dist_pkcs11
+%patch -P 149 -p1 -b .kyua-pkcs11
 %endif
 
 %if %{with SDB}
-%patch101 -p1 -b .old-api
+%patch -P 101 -p1 -b .old-api
 mkdir bin/named-sdb
 cp -r bin/named/* bin/named-sdb
-%patch11 -p1 -b .sdbsrc
+%patch -P 11 -p1 -b .sdbsrc
 # SDB ldap
 cp -fp contrib/sdb/ldap/ldapdb.[ch] bin/named-sdb
 # SDB postgreSQL
@@ -701,31 +747,14 @@ cp -fp %{SOURCE7} bin/sdb_tools/Makefile.in
 cp -fp contrib/sdb/ldap/{zone2ldap.1,zone2ldap.c} bin/sdb_tools
 cp -fp contrib/sdb/pgsql/zonetodb.c bin/sdb_tools
 cp -fp contrib/sdb/sqlite/zone2sqlite.c bin/sdb_tools
-%patch12 -p1 -b .sdb
-%patch17 -p1 -b .fix_sdb_ldap
-%patch18 -p1 -b .fix_zone2ldap
-%patch137 -p1 -b .strlcat_fix
+%patch -P 12 -p1 -b .sdb
+%patch -P 17 -p1 -b .fix_sdb_ldap
+%patch -P 18 -p1 -b .fix_zone2ldap
+%patch -P 137 -p1 -b .strlcat_fix
 %endif
 
-%patch133 -p1 -b .rh640538
-%patch134 -p1 -b .rh669163
-%patch209 -p1 -b .cve-2026-5946
-%patch210 -p1 -b .cve-2026-3592
-%patch211 -p1 -b .cve-2026-5950
-%patch212 -p1 -b .cve-2026-3039
-%patch213 -p1 -b .cve-2025-8677
-%patch214 -p1 -b .CVE-2026-13204
-%patch215 -p1 -b .CVE-2026-1519
-%patch216 -p1 -b .CVE-2026-11622
-%patch217 -p1 -b .CVE-2026-13321
-%patch218 -p1 -b .CVE-2026-11721
-%patch219 -p1 -b .CVE-2026-94300
-%patch220 -p1 -b .CVE-2026-19666
-%patch221 -p1 -b .CVE-2026-19666
-%patch222 -p1 -b .CVE-2026-80274
-%patch223 -p1 -b .CVE-2026-80274
-%patch224 -p1 -b .CVE-2026-19667
-%patch225 -p1 -b .CVE-2026-19630
+%patch -P 133 -p1 -b .rh640538
+%patch -P 134 -p1 -b .rh669163
 
 # Sparc and s390 arches need to use -fPIE
 %ifarch sparcv9 sparc64 s390 s390x
@@ -733,6 +762,9 @@ for i in bin/named{,-sdb}/{,unix}/Makefile.in; do
   sed -i 's|fpie|fPIE|g' $i
 done
 %endif
+install -m 644 -p %{SOURCE27} bind.keys
+# Ensure build-in keys are regenerated
+rm -f bind.keys.h
 :;
 
 
@@ -1178,10 +1210,10 @@ cp -a doc/arm/*.html doc/arm/*.pdf ${RPM_BUILD_ROOT}%{_pkgdocdir}
 touch ${RPM_BUILD_ROOT}%{_localstatedir}/log/named.log
 
 # configuration files:
-install -m 640 %{SOURCE16} ${RPM_BUILD_ROOT}%{_sysconfdir}/named.conf
+install -m 640 %{SOURCE16} -p ${RPM_BUILD_ROOT}%{_sysconfdir}/named.conf
 touch ${RPM_BUILD_ROOT}%{_sysconfdir}/rndc.{key,conf}
-install -m 644 %{SOURCE27} ${RPM_BUILD_ROOT}%{_sysconfdir}/named.root.key
-install -m 644 %{SOURCE36} ${RPM_BUILD_ROOT}%{_sysconfdir}/trusted-key.key
+install -m 644 %{SOURCE27} -p ${RPM_BUILD_ROOT}%{_sysconfdir}/named.root.key
+install -m 644 %{SOURCE36} -p ${RPM_BUILD_ROOT}%{_sysconfdir}/trusted-key.key
 mkdir -p ${RPM_BUILD_ROOT}%{_sysconfdir}/named
 
 # data files:
@@ -1723,12 +1755,56 @@ rm -rf ${RPM_BUILD_ROOT}
 %endif
 
 %changelog
+* Wed Dec 16 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.11.36-18.1
+- Rebase onto the RHEL 8.10 bind-9.11.36-18.el8_10 patch set
+- Restore fixes dropped since 16.1: CVE-2024-11187, CVE-2025-40778 and the
+  max-records-per-type/max-types-per-name options (RHEL-61936)
+- Fix CVE-2026-10723
+- Fix CVE-2026-19662 (use-after-free regression introduced by the rbtdb
+  slab header reference counting fix) and add the RDATASET_ATTR_ANCIENT
+  flag checks (RHEL-257162)
+- Replace the partial CIQ ports for CVE-2026-3039 and CVE-2026-5946 with
+  Red Hat's complete upstream backports
+- Add new root key 38696 (RHEL-131891)
+- Apply all patches before the pkcs11 and sdb source copies, so that
+  bind-pkcs11* and bind-sdb get the same fixes as bind; this completes the
+  fixes for CVE-2026-1519, CVE-2026-11622, CVE-2026-11721, CVE-2026-13204,
+  CVE-2026-13321, CVE-2026-19630, CVE-2026-19666, CVE-2026-19667,
+  CVE-2026-80274, CVE-2026-94300 and CVE-2026-3592 in those packages
+- Drop two CIQ hardening patches for issues that do not affect BIND 9.11
+
 * Tue Nov 24 2026 pmp <packager@ciq.com> - 32:9.11.36-16.3.2
 - Fix CVE-2026-94300
 - Fix CVE-2026-19666
 - Fix CVE-2026-80274
 - Fix CVE-2026-19667
 - Fix CVE-2026-19630
+
+* Wed Oct 21 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 32:9.11.36-18
+- CVE-2026-94300 bind: bind: Arbitrary code execution via GSS-TSIG
+  UDP message replay
+
+* Wed Oct 21 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 32:9.11.36-17
+- CVE-2026-19630 bind: BIND: Denial of Service via unbounded processing of crafted DNS messages
+  processing of crafted DNS messages
+
+* Thu Oct 15 2026 Fedor Vorobev <fvorobev@redhat.com> 32:9.11.36-16.17
+- Backport additional checks for the RDATASET_ATTR_ANCIENT flag when
+  looking for rdatasetheaders. Functions find_deepest_zonecut() and
+  cache_findzonecut() would otherwise pickup headers with the ancient
+  flag set, which other threads may attempt to free in the timespan between
+  unlocking the read lock and locking the write lock, causing
+  need_header_update() and update_header() to work with invalidated data.
+  (RHEL-257162)
+- Fix CVE-2026-19662. The patch for CVE-2026-11622, which added reference
+  counting to rdatasetheaders within rbtdb, introduced a regression where
+  under certain timing conditions concurrent recursive queries could cause
+  named to crash due to use-after-free.
+
+* Wed Sep 30 2026 Petr Menšík <pemensik@redhat.com> - 32:9.11.36-16.16
+- Prevent assertion failure in dns64 mode with break-dnssec yes (CVE-2026-19666)
+- Prevent crash on wildcard responses containing both NSEC and NSEC3 proofs (CVE-2026-80274)
+- Reject oversized negative cached records early (CVE-2026-19667)
 
 * Sat Sep 12 2026 Jason Rodriguez <jrodriguez@ciq.com> - 32:9.11.36-16.2.2
 - Fix CVE-2026-13204
@@ -1737,12 +1813,56 @@ rm -rf ${RPM_BUILD_ROOT}
 - Fix CVE-2026-13321
 - Fix CVE-2026-11721
 
+* Wed Sep 02 2026 Petr Menšík <pemensik@redhat.com> - 32:9.11.36-16.15
+- Add new root key 38696 into package files (RHEL-131891)
+- Update built-in anchors in delv and named
+
+* Mon Jul 27 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 32:9.11.36-16.14
+- Validate NSEC3 signer matches owning zone (CVE-2026-10723)
+
+* Mon Jul 27 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 32:9.11.36-16.12
+- Prevent accepting unsigned NSEC/NSEC3 records (CVE-2026-13204)
+
+* Mon Jul 27 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 32:9.11.36-16.11
+- Reject out-of-zone NSEC entries in DNSSEC validation
+  (CVE-2026-13321)
+
+* Mon Jul 27 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 32:9.11.36-16.10
+- Reject RRSIG records with invalid label counts (CVE-2026-11721)
+- Add unittest check
+
+* Mon Jul 27 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 32:9.11.36-16.9
+- Add reference counting to cache dns_slabheaders (CVE-2026-11622)
+
+* Wed May 27 2026 Petr Menšík <pemensik@redhat.com> - 32:9.11.36-16.8
+- Fix GSS-API resource leak (CVE-2026-3039)
+- Invalid handling of CLASS != IN (CVE-2026-5946)
+
 * Thu May 21 2026 Jason Rodriguez <jrodriguez@ciq.com> - 9.11.36-16.1
 - Fix CVE-2026-5946
 - Fix CVE-2026-3592
 - Fix CVE-2026-5950
 - Fix CVE-2026-3039
 - Fix CVE-2025-8677
+
+* Fri Mar 27 2026 Petr Menšík <pemensik@redhat.com> - 32:9.11.36-16.7
+- Denial of Service via maliciously crafted DNSSEC-validated zone
+  (CVE-2026-1519)
+
+* Thu Oct 30 2025 Petr Menšík <pemensik@redhat.com> - 32:9.11.36-16.6
+- Address various spoofing attacks (CVE-2025-40778)
+
+* Thu Jul 10 2025 Petr Menšík <pemensik@redhat.com> - 32:9.11.36-16.5
+- Add support for max-records-per-type and max-types-per-name options
+  (RHEL-61936)
+- Support reading of new options also in named-checkconf -z, v2
+
+* Thu Feb 06 2025 Petr Menšík <pemensik@redhat.com> - 32:9.11.36-16.4
+- Change patches applying to use -P parameter
+
+* Wed Feb 05 2025 Petr Menšík <pemensik@redhat.com> - 32:9.11.36-16.3
+- Limit additional section records CPU processing (CVE-2024-11187)
+- Correct ANY queries to not have additional data appended
 
 * Tue Aug 06 2024 Petr Menšík <pemensik@redhat.com> - 32:9.11.36-16.2
 - Rebuild after CI change
