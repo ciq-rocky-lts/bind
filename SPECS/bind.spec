@@ -56,7 +56,7 @@ Summary:  The Berkeley Internet Name Domain (BIND) DNS (Domain Name System) serv
 Name:     bind
 License:  MPLv2.0
 Version:  9.16.23
-Release:        24.3%{?dist}.4
+Release:        24.4%{?dist}.4
 Epoch:    32
 Url:      https://www.isc.org/downloads/bind/
 #
@@ -224,6 +224,24 @@ Patch1021: bind-9.16-CVE-2026-80274.patch
 Patch1022: bind-9.16.23-CVE-2026-19666_p1.patch
 # CVE-2026-19666
 Patch1023: bind-9.16.23-CVE-2026-19666_p2.patch
+# CVE-2026-10723: ISC bind-9.16 https://gitlab.isc.org/isc-projects/bind9/-/commit/238ec379e9bed56383ba2333e711e554b139ac13 (merge fa35651811)
+Patch1024: bind-9.16-CVE-2026-10723.patch
+# CVE-2026-75029: ISC bind-9.16 https://gitlab.isc.org/isc-projects/bind9/-/commit/c57d4fb97880c2ec0596be7b57df7b8f15fb632a (merge 946c95bfde)
+Patch1025: bind-9.16-CVE-2026-75029.patch
+# CVE-2026-19662: verbatim from RHEL 9.8 https://git.rockylinux.org/staging/rpms/bind/-/blob/imports/r9/bind-9.16.23-40.el9_8.13/SOURCES/bind-9.16-CVE-2026-19662.patch
+# (= ISC bind-9.16 https://gitlab.isc.org/isc-projects/bind9/-/commit/a156805133c0d1e363f2ecd60e3f3602075f31b5 in 9.16.23 context)
+Patch1026: bind-9.16-CVE-2026-19662.patch
+# CVE-2026-19662: verbatim from RHEL 9.8 https://git.rockylinux.org/staging/rpms/bind/-/blob/imports/r9/bind-9.16.23-40.el9_8.13/SOURCES/bind-9.16-CVE-2026-19662-test.patch
+Patch1027: bind-9.16-CVE-2026-19662-test.patch
+# CVE-2026-19941: ISC bind-9.16 https://gitlab.isc.org/isc-projects/bind9/-/commit/e9d6bedcdb0e4f3f9fc955efdea07d4d354898d1 (merge 60ee7b2613), context-adapted
+Patch1028: bind-9.16-CVE-2026-19941.patch
+# CVE-2026-19033: ISC bind-9.16 https://gitlab.isc.org/isc-projects/bind9/-/commit/985a86f21a506bdd785becf631d38e08751cb36c (merge d61b696342)
+Patch1029: bind-9.16-CVE-2026-19033.patch
+# CVE-2026-78301: ISC bind-9.16 https://gitlab.isc.org/isc-projects/bind9/-/commit/ec328df63f41b0c15924071ecbea6e81e68d04a3 (merge 6f94417ef2), test hunk adapted
+Patch1030: bind-9.16-CVE-2026-78301.patch
+# CVE-2026-19662 hardening (CIQ): rdataset_getclosest() takes header references like rdataset_getnoqname();
+# ISC removed this unreachable path instead (bind-9.16 e5e88d2ebe) before its fix a156805133
+Patch1031: bind-9.16-CVE-2026-19662-closest.patch
 
 %{?systemd_ordering}
 Requires:       coreutils
@@ -1268,6 +1286,15 @@ fi;
 %endif
 
 %changelog
+* Thu Dec 17 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.16.23-24.4.4
+- Correct verification of NSEC3 signer name (CVE-2026-10723)
+- Discard repeated SOA, CNAME and DNAME records when parsing messages (CVE-2026-75029)
+- Keep NOQNAME proof slab headers alive to prevent a resolver crash (CVE-2026-19662)
+- Hold header references for closest-encloser proof views as well (CVE-2026-19662)
+- Require NSEC wildcard proofs from the same zone (CVE-2026-19941)
+- Require a TSIG on every message of incoming zone transfers (CVE-2026-19033)
+- Ignore zone database nodes above or outside the zone origin (CVE-2026-78301)
+
 * Thu Nov 19 2026 pmp <packager@ciq.com> - 32:9.16.23-24.3.4
 - Fix CVE-2026-19667
 - Fix CVE-2026-94300
