@@ -68,7 +68,7 @@ Summary:  The Berkeley Internet Name Domain (BIND) DNS (Domain Name System) serv
 Name:     bind
 License:  MPLv2.0
 Version:  9.11.36
-Release:  18.1%{?PATCHVER:.%{PATCHVER}}%{?PREVER:.%{PREVER}}%{?dist}
+Release:  18.2%{?PATCHVER:.%{PATCHVER}}%{?PREVER:.%{PREVER}}%{?dist}
 Epoch:    32
 Url:      https://www.isc.org/downloads/bind/
 #
@@ -247,6 +247,14 @@ Patch234: bind-9.11-CVE-2026-94300.patch
 # CIQ patches
 # CVE-2026-3592: CIQ backport (Red Hat has deferred this CVE for RHEL 8)
 Patch1001: bind-9.11.36-cve-2026-3592.patch
+# CVE-2026-19941: ISC bind-9.11 commit d7f5ed0ee5 (Red Hat has deferred this CVE for RHEL 8)
+Patch1002: bind-9.11.36-cve-2026-19941.patch
+# CVE-2026-75029: ISC bind-9.11 commit 66a06a77dd (Red Hat has deferred this CVE for RHEL 8)
+Patch1003: bind-9.11.36-cve-2026-75029.patch
+# CVE-2026-19033: ISC bind-9.11 commit 268c881bb2 (Red Hat has deferred this CVE for RHEL 8)
+Patch1004: bind-9.11.36-cve-2026-19033.patch
+# CVE-2026-78301: ISC bind-9.11 commit 31d8c900d9 (Red Hat has deferred this CVE for RHEL 8)
+Patch1005: bind-9.11.36-cve-2026-78301.patch
 
 
 # SDB patches
@@ -700,6 +708,10 @@ are used for building ISC DHCP.
 # CIQ patches: these must stay before the pkcs11 and sdb copies below,
 # so that bind-pkcs11* and bind-sdb get them too.
 %patch -P 1001 -p1 -b .cve-2026-3592
+%patch -P 1002 -p1 -b .cve-2026-19941
+%patch -P 1003 -p1 -b .cve-2026-75029
+%patch -P 1004 -p1 -b .cve-2026-19033
+%patch -P 1005 -p1 -b .cve-2026-78301
 
 mkdir lib/dns/tests/testdata/dstrandom
 cp -a %{SOURCE50} lib/dns/tests/testdata/dstrandom/random.data
@@ -1755,6 +1767,12 @@ rm -rf ${RPM_BUILD_ROOT}
 %endif
 
 %changelog
+* Thu Dec 17 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.11.36-18.2
+- Require NSEC wildcard proofs from the same zone (CVE-2026-19941)
+- Skip duplicate singleton records (CVE-2026-75029)
+- Remove support for sparsely signed incoming zone transfers (CVE-2026-19033)
+- Ignore nodes above the zone origin in RBT zone database lookups (CVE-2026-78301)
+
 * Wed Dec 16 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.11.36-18.1
 - Rebase onto the RHEL 8.10 bind-9.11.36-18.el8_10 patch set
 - Restore fixes dropped since 16.1: CVE-2024-11187, CVE-2025-40778 and the
