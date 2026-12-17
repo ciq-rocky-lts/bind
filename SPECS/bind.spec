@@ -67,7 +67,7 @@ Summary:  The Berkeley Internet Name Domain (BIND) DNS (Domain Name System) serv
 Name:     bind
 License:  MPLv2.0
 Version:  9.11.4
-Release:  26.1%{?PATCHVER:.%{PATCHVER}}%{?PREVER:.%{PREVER}}%{?dist}.18
+Release:  26.1%{?PATCHVER:.%{PATCHVER}}%{?PREVER:.%{PREVER}}.1%{?dist}.18
 Epoch:    32
 Url:      http://www.isc.org/products/BIND/
 #
@@ -200,7 +200,52 @@ Patch210: bind-9.11.4-CVE-2023-2828-fixup.patch
 Patch211: bind-9.11-CVE-2024-1737.patch
 Patch212: bind-9.11-CVE-2024-1737-runtime-env.patch
 Patch213: bind-9.11-CVE-2024-1975.patch
+# CVE-2024-11187 - Oracle Linux 7 backport of ISC a1982cf1bb (ISC bind-9.11 ddef4aa7f0)
 Patch214: bind-9.11-CVE-2024-11187.patch
+# CVE-2026-11721 - ISC bind-9.11 merge c63f11976f, adapted from Rocky Linux bind-9.16-CVE-2026-11721.patch
+Patch215: bind-9.11.4-CVE-2026-11721.patch
+# CVE-2025-40778 - ISC bind-9.11 merge 9ff9b88a6f, adapted from Rocky Linux (RHEL 8) bind-9.11-CVE-2025-40778.patch
+Patch216: bind-9.11.4-CVE-2025-40778.patch
+# CVE-2026-19666 - ISC bind-9.11 merge 3d9d08bc38, verbatim from Rocky Linux (RHEL 8) bind-9.11-CVE-2026-19666.patch
+Patch217: bind-9.11.4-CVE-2026-19666.patch
+# CVE-2026-1519 - ISC bind-9.11 merge e5357c1623 (0d8f3d0b22, e1d47d57e4, fe40620f47)
+Patch218: bind-9.11.4-CVE-2026-1519.patch
+# CVE-2026-13321 - ISC bind-9.11 merge 79c79406ce
+Patch219: bind-9.11.4-CVE-2026-13321.patch
+# CVE-2026-13204 - ISC bind-9.11 merge 7c80f9d258
+Patch220: bind-9.11.4-CVE-2026-13204.patch
+# CVE-2026-94300 - ISC bind-9.11 merge ce0dfea83d
+Patch221: bind-9.11.4-CVE-2026-94300.patch
+# CVE-2026-3039 - ISC bind-9.11 merge 94a96c6919
+Patch222: bind-9.11-CVE-2026-3039.patch
+# CVE-2026-5946 - ISC bind-9.11 merge bba70f08b1 (includes follow-up 4d7e442c9a)
+Patch223: bind-9.11.4-CVE-2026-5946.patch
+# CVE-2026-19630 - ISC bind-9.11 merge 574d84510e
+Patch224: bind-9.11.4-CVE-2026-19630.patch
+# CVE-2026-11622 - ISC bind-9.11 merge 6e3c70a733
+Patch225: bind-9.11.4-CVE-2026-11622.patch
+# CVE-2026-80274 - ISC bind-9.11 merge 31db8808ca
+Patch226: bind-9.11.4-CVE-2026-80274.patch
+# CVE-2026-19662 - ISC bind-9.11 7fcaccdbd3 (merge ba62561ab1), as in RHEL 8 bind-9.11-CVE-2026-19662.patch
+Patch227: bind-9.11.4-CVE-2026-19662.patch
+# CVE-2026-19662 unit test - ATF port of ISC bind-9.11 afdf1add93
+Patch228: bind-9.11.4-CVE-2026-19662-test.patch
+# CVE-2026-10723 - ISC bind-9.11 6965fa47ed (merge 441e64d009)
+Patch229: bind-9.11.4-CVE-2026-10723.patch
+# CVE-2026-75029 - ISC bind-9.11 66a06a77dd (merge d210e78c87)
+Patch230: bind-9.11.4-CVE-2026-75029.patch
+# CVE-2026-3592 - ISC bind-9.11 3d698ad07c + 919cc961ef (merge 5c963e80ba)
+Patch231: bind-9.11.4-CVE-2026-3592.patch
+# CVE-2026-19941 - ISC bind-9.11 d7f5ed0ee5 (merge 8885c0ab78)
+Patch232: bind-9.11.4-CVE-2026-19941.patch
+# CVE-2026-78301 - ISC bind-9.11 31d8c900d9 (merge dae93d760b)
+Patch233: bind-9.11.4-CVE-2026-78301.patch
+# CVE-2026-19033 - ISC bind-9.11 268c881bb2 (merge aed7f4d44d); drops sparse TSIG for inbound XFR
+Patch234: bind-9.11.4-CVE-2026-19033.patch
+# CVE-2021-25219 - ISC 201f887065 + b4088e11ee (BIND 9.11.36); lame-ttl cache disabled
+Patch235: bind-9.11.4-CVE-2021-25219.patch
+# CVE-2018-5744 - ISC 9ab28f18c8 (BIND 9.11.5-P4)
+Patch236: bind-9.11.4-CVE-2018-5744.patch
 
 # SDB patches
 Patch11: bind-9.3.2b2-sdbsrc.patch
@@ -590,6 +635,32 @@ are used for building ISC DHCP.
 %patch211 -p1 -b .CVE-2024-1737
 %patch212 -p1 -b .CVE-2024-1737-runtime-env
 %patch213 -p1 -b .CVE-2024-1975
+# CIQ CVE fixes. These must be applied before the PKCS11 and SDB source
+# copies below so that named-pkcs11, libdns-pkcs11, dnssec-*-pkcs11 and
+# named-sdb are built from patched sources.
+%patch214 -p1 -b .CVE-2024-11187
+%patch215 -p1 -b .CVE-2026-11721
+%patch216 -p1 -b .CVE-2025-40778
+%patch217 -p1 -b .CVE-2026-19666
+%patch218 -p1 -b .CVE-2026-1519
+%patch219 -p1 -b .CVE-2026-13321
+%patch220 -p1 -b .CVE-2026-13204
+%patch221 -p1 -b .CVE-2026-94300
+%patch222 -p1 -b .CVE-2026-3039
+%patch223 -p1 -b .CVE-2026-5946
+%patch224 -p1 -b .CVE-2026-19630
+%patch225 -p1 -b .CVE-2026-11622
+%patch226 -p1 -b .CVE-2026-80274
+%patch227 -p1 -b .CVE-2026-19662
+%patch228 -p1 -b .CVE-2026-19662-test
+%patch229 -p1 -b .CVE-2026-10723
+%patch230 -p1 -b .CVE-2026-75029
+%patch231 -p1 -b .CVE-2026-3592
+%patch232 -p1 -b .CVE-2026-19941
+%patch233 -p1 -b .CVE-2026-78301
+%patch234 -p1 -b .CVE-2026-19033
+%patch235 -p1 -b .CVE-2021-25219
+%patch236 -p1 -b .CVE-2018-5744
 
 # Override upstream builtin keys
 cp -fp %{SOURCE29} bind.keys
@@ -1571,6 +1642,41 @@ rm -rf ${RPM_BUILD_ROOT}
 
 
 %changelog
+* Wed Dec 16 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.11.4-26.1.P2.1.18
+- Apply the CVE-2024-11187 fix, which 26.1.P2.18 declared but did not
+  apply: limit additional section processing for large RDATA sets
+  (CVE-2024-11187)
+- Tighten the rules for caching NS RRsets from the authority section
+  (CVE-2025-40778)
+- Limit NSEC3 iterations when validating referrals to unsigned
+  delegations (CVE-2026-1519)
+- Fix a GSS-API resource leak (CVE-2026-3039)
+- Disable recursion, UPDATE and NOTIFY for non-IN views (CVE-2026-5946)
+- Prevent cache exhaustion under sustained attack (CVE-2026-11622)
+- Reject invalid signed wildcard records (CVE-2026-11721)
+- Prevent a crash on malformed NSEC/NSEC3 responses (CVE-2026-13204)
+- Reject out-of-zone NSEC next owner names (CVE-2026-13321)
+- Limit CPU use while parsing crafted DNS messages (CVE-2026-19630)
+- Keep NOQNAME proof slab headers alive (CVE-2026-19662)
+- Fix an assertion failure with DNS64 and break-dnssec (CVE-2026-19666)
+- Fix a crash on wildcard answers with both NSEC and NSEC3 proofs
+  (CVE-2026-80274)
+- Fix remote termination under concurrent GSS-TSIG traffic
+  (CVE-2026-94300)
+- Check that the NSEC3 signer matches the owning zone (CVE-2026-10723)
+- Skip duplicate SOA, CNAME and DNAME records when parsing messages
+  (CVE-2026-75029)
+- Limit the resolver server list size (CVE-2026-3592)
+- Require NSEC wildcard proofs from the same zone (CVE-2026-19941)
+- Ignore nodes above the zone origin in zone database lookups
+  (CVE-2026-78301)
+- Require a TSIG on every message of incoming zone transfers; sparsely
+  signed transfers are no longer accepted (CVE-2026-19033)
+- Disable the lame-ttl cache (CVE-2021-25219)
+- Ignore repeated EDNS KEY-TAG options to fix a memory leak
+  (CVE-2018-5744)
+- Apply all CVE patches before the PKCS11 and SDB source copies
+
 * Thu Apr 03 2025 Matt Hink <mhink@ciq.com> - 32:9.11.4-26.1.P2.18
 - CVE-2024-11187
 
