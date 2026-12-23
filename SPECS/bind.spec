@@ -56,7 +56,7 @@ Summary:  The Berkeley Internet Name Domain (BIND) DNS (Domain Name System) serv
 Name:     bind
 License:  MPLv2.0
 Version:  9.16.23
-Release:        24.4%{?dist}.4
+Release:        24.5%{?dist}.4
 Epoch:    32
 Url:      https://www.isc.org/downloads/bind/
 #
@@ -186,7 +186,7 @@ Patch1002: 0002-9.16-CVE-2025-40780-sec-usr-Cache-poisoning-due-to-w.patch
 Patch1003: bind-9.16.23-cve-2026-5950.patch
 # CVE-2026-3039 — upstream backport
 Patch1004: bind-9.16.23-cve-2026-3039.patch
-# CVE-2026-5946 — upstream backport
+# CVE-2026-5946 — Red Hat backport (RHEL 9 bind-9.16.23-40.el9_8), replacing the partial CIQ port
 Patch1005: bind-9.16.23-cve-2026-5946.patch
 # CVE-2026-3592 — upstream backport
 Patch1006: bind-9.16.23-cve-2026-3592.patch
@@ -1286,6 +1286,10 @@ fi;
 %endif
 
 %changelog
+* Wed Dec 23 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.16.23-24.5.4
+- Complete the CVE-2026-5946 fix: no recursion and NOTIMP for UPDATE/NOTIFY in non-IN views (CVE-2026-5946)
+- Reject unsupported message classes early in request processing (CVE-2026-5946)
+
 * Thu Dec 17 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.16.23-24.4.4
 - Correct verification of NSEC3 signer name (CVE-2026-10723)
 - Discard repeated SOA, CNAME and DNAME records when parsing messages (CVE-2026-75029)
