@@ -67,7 +67,7 @@ Summary:  The Berkeley Internet Name Domain (BIND) DNS (Domain Name System) serv
 Name:     bind
 License:  MPLv2.0
 Version:  9.11.4
-Release:  26.1%{?PATCHVER:.%{PATCHVER}}%{?PREVER:.%{PREVER}}.1%{?dist}.18
+Release:  26.1%{?PATCHVER:.%{PATCHVER}}%{?PREVER:.%{PREVER}}.2%{?dist}.18
 Epoch:    32
 Url:      http://www.isc.org/products/BIND/
 #
@@ -246,6 +246,8 @@ Patch234: bind-9.11.4-CVE-2026-19033.patch
 Patch235: bind-9.11.4-CVE-2021-25219.patch
 # CVE-2018-5744 - ISC 9ab28f18c8 (BIND 9.11.5-P4)
 Patch236: bind-9.11.4-CVE-2018-5744.patch
+# CVE-2026-5950 - ISC bind-9.11 d9cf180c8e (merge 0f39ddb36a); resolver resends count against max-recursion-queries
+Patch237: bind-9.11.4-CVE-2026-5950.patch
 
 # SDB patches
 Patch11: bind-9.3.2b2-sdbsrc.patch
@@ -661,6 +663,7 @@ are used for building ISC DHCP.
 %patch234 -p1 -b .CVE-2026-19033
 %patch235 -p1 -b .CVE-2021-25219
 %patch236 -p1 -b .CVE-2018-5744
+%patch237 -p1 -b .CVE-2026-5950
 
 # Override upstream builtin keys
 cp -fp %{SOURCE29} bind.keys
@@ -1642,6 +1645,11 @@ rm -rf ${RPM_BUILD_ROOT}
 
 
 %changelog
+* Wed Dec 23 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.11.4-26.1.P2.2.18
+- Count resolver resends against max-recursion-queries, so that a server
+  that keeps answering BADCOOKIE can no longer cause an unbounded resend
+  loop (CVE-2026-5950)
+
 * Wed Dec 16 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.11.4-26.1.P2.1.18
 - Apply the CVE-2024-11187 fix, which 26.1.P2.18 declared but did not
   apply: limit additional section processing for large RDATA sets
