@@ -68,7 +68,7 @@ Summary:  The Berkeley Internet Name Domain (BIND) DNS (Domain Name System) serv
 Name:     bind
 License:  MPLv2.0
 Version:  9.11.36
-Release:  18.3%{?PATCHVER:.%{PATCHVER}}%{?PREVER:.%{PREVER}}%{?dist}
+Release:  18.4%{?PATCHVER:.%{PATCHVER}}%{?PREVER:.%{PREVER}}%{?dist}
 Epoch:    32
 Url:      https://www.isc.org/downloads/bind/
 #
@@ -257,6 +257,9 @@ Patch1004: bind-9.11.36-cve-2026-19033.patch
 Patch1005: bind-9.11.36-cve-2026-78301.patch
 # CVE-2026-5950: ISC bind-9.11 commit d9cf180c8e + a59257eb06 (Red Hat has deferred this CVE for RHEL 8)
 Patch1006: bind-9.11.36-cve-2026-5950.patch
+# CVE-2026-3039 follow-up (CIQ): keep DNS_R_CONTINUE in dst_gssapi_initctx() after copying the
+# initiator output token; ISC's fix (all branches) and Red Hat's Patch216 lose it (to be reported upstream)
+Patch1007: bind-9.11.36-gssapi-initctx-continue.patch
 
 
 # SDB patches
@@ -715,6 +718,7 @@ are used for building ISC DHCP.
 %patch -P 1004 -p1 -b .cve-2026-19033
 %patch -P 1005 -p1 -b .cve-2026-78301
 %patch -P 1006 -p1 -b .cve-2026-5950
+%patch -P 1007 -p1 -b .gssapi-initctx-continue
 
 mkdir lib/dns/tests/testdata/dstrandom
 cp -a %{SOURCE50} lib/dns/tests/testdata/dstrandom/random.data
@@ -1770,6 +1774,9 @@ rm -rf ${RPM_BUILD_ROOT}
 %endif
 
 %changelog
+* Wed Dec 23 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.11.36-18.4
+- Keep the GSS-API client's continuation result in TKEY negotiation
+
 * Wed Dec 23 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.11.36-18.3
 - Count resolver resends against max-recursion-queries (CVE-2026-5950)
 
