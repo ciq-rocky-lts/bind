@@ -56,7 +56,7 @@ Summary:  The Berkeley Internet Name Domain (BIND) DNS (Domain Name System) serv
 Name:     bind
 License:  MPLv2.0
 Version:  9.16.23
-Release:        24.5%{?dist}.4
+Release:        24.6%{?dist}.4
 Epoch:    32
 Url:      https://www.isc.org/downloads/bind/
 #
@@ -184,7 +184,7 @@ Patch1001: 0001-9.18-CVE-2025-8677-sec-usr-DNSSEC-validation-fails-i.patch
 Patch1002: 0002-9.16-CVE-2025-40780-sec-usr-Cache-poisoning-due-to-w.patch
 # CVE-2026-5950 — upstream backport
 Patch1003: bind-9.16.23-cve-2026-5950.patch
-# CVE-2026-3039 — upstream backport
+# CVE-2026-3039 — Red Hat backport (RHEL 9 bind-9.16.23-40.el9_8), replacing the partial CIQ port
 Patch1004: bind-9.16.23-cve-2026-3039.patch
 # CVE-2026-5946 — Red Hat backport (RHEL 9 bind-9.16.23-40.el9_8), replacing the partial CIQ port
 Patch1005: bind-9.16.23-cve-2026-5946.patch
@@ -242,6 +242,9 @@ Patch1030: bind-9.16-CVE-2026-78301.patch
 # CVE-2026-19662 hardening (CIQ): rdataset_getclosest() takes header references like rdataset_getnoqname();
 # ISC removed this unreachable path instead (bind-9.16 e5e88d2ebe) before its fix a156805133
 Patch1031: bind-9.16-CVE-2026-19662-closest.patch
+# CVE-2026-3039 follow-up (CIQ): keep DNS_R_CONTINUE in dst_gssapi_initctx() after copying the
+# initiator output token; ISC's fix (all branches) and Red Hat's backport lose it (to be reported upstream)
+Patch1032: bind-9.16.23-gssapi-initctx-continue.patch
 
 %{?systemd_ordering}
 Requires:       coreutils
@@ -1286,6 +1289,10 @@ fi;
 %endif
 
 %changelog
+* Wed Dec 23 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.16.23-24.6.4
+- Complete the CVE-2026-3039 fix: free the output token and GSS context on TKEY/GSS-API error paths (CVE-2026-3039)
+- Keep the GSS-API client's continuation result in TKEY negotiation
+
 * Wed Dec 23 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.16.23-24.5.4
 - Complete the CVE-2026-5946 fix: no recursion and NOTIMP for UPDATE/NOTIFY in non-IN views (CVE-2026-5946)
 - Reject unsupported message classes early in request processing (CVE-2026-5946)
