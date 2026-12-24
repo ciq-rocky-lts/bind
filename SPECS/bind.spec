@@ -67,7 +67,7 @@ Summary:  The Berkeley Internet Name Domain (BIND) DNS (Domain Name System) serv
 Name:     bind
 License:  MPLv2.0
 Version:  9.11.4
-Release:  26.1%{?PATCHVER:.%{PATCHVER}}%{?PREVER:.%{PREVER}}.2%{?dist}.18
+Release:  26.1%{?PATCHVER:.%{PATCHVER}}%{?PREVER:.%{PREVER}}.3%{?dist}.18
 Epoch:    32
 Url:      http://www.isc.org/products/BIND/
 #
@@ -248,6 +248,12 @@ Patch235: bind-9.11.4-CVE-2021-25219.patch
 Patch236: bind-9.11.4-CVE-2018-5744.patch
 # CVE-2026-5950 - ISC bind-9.11 d9cf180c8e (merge 0f39ddb36a); resolver resends count against max-recursion-queries
 Patch237: bind-9.11.4-CVE-2026-5950.patch
+# CVE-2026-3039 - ISC dc1ed88776 (BIND 9.11.31); release the GSS-API output token on the
+# acceptor's early-return error path, which Patch222 also uses for refused continuations
+Patch238: bind-9.11.4-CVE-2026-3039-gssfree.patch
+# CIQ: keep DNS_R_CONTINUE in dst_gssapi_initctx() after copying the output token
+# (regression from Patch222; same code on ISC bind-9.11 through main and in Red Hat backports)
+Patch239: bind-9.11.4-gssapi-initctx-continue.patch
 
 # SDB patches
 Patch11: bind-9.3.2b2-sdbsrc.patch
@@ -664,6 +670,8 @@ are used for building ISC DHCP.
 %patch235 -p1 -b .CVE-2021-25219
 %patch236 -p1 -b .CVE-2018-5744
 %patch237 -p1 -b .CVE-2026-5950
+%patch238 -p1 -b .CVE-2026-3039-gssfree
+%patch239 -p1 -b .gssapi-initctx-continue
 
 # Override upstream builtin keys
 cp -fp %{SOURCE29} bind.keys
@@ -1645,6 +1653,11 @@ rm -rf ${RPM_BUILD_ROOT}
 
 
 %changelog
+* Wed Dec 23 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.11.4-26.1.P2.3.18
+- Release the GSS-API output token when a TKEY negotiation is refused,
+  completing the GSS-API resource leak fix (CVE-2026-3039)
+- Keep the GSS-API client's continuation result in TKEY negotiation
+
 * Wed Dec 23 2026 Jeff Uphoff <juphoff@ciq.com> - 32:9.11.4-26.1.P2.2.18
 - Count resolver resends against max-recursion-queries, so that a server
   that keeps answering BADCOOKIE can no longer cause an unbounded resend
